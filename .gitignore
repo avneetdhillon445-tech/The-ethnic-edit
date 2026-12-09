@@ -4,3 +4,5 @@ node_modules/
 .env
 _image-originals/
 .DS_Store
+public/
+.vercel

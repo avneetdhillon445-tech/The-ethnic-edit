@@ -43,7 +43,10 @@ app.use((req, res, next) => {
 
 app.use((_req, res) => res.status(404).send("Page not found."));
 
-app.listen(PORT, "127.0.0.1", (err) => {
+// On Vercel, Vercel runs the app itself (see `export default app` below) and
+// serves the pages, CSS, JS and images from public/ (made by `npm run vercel-build`).
+// On this computer we start our own server.
+if (!process.env.VERCEL) app.listen(PORT, "127.0.0.1", (err) => {
   if (err?.code === "EADDRINUSE") {
     console.error(`Port ${PORT} is already used by another program. Try:  PORT=8081 npm start`);
     process.exit(1);
@@ -55,3 +58,5 @@ app.listen(PORT, "127.0.0.1", (err) => {
     .then((c) => console.log(`Catalog ready: ${c.products.length} products.`))
     .catch((err) => console.error("Could not preload the catalog:", err.message));
 });
+
+export default app;

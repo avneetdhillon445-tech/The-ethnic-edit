@@ -6,7 +6,9 @@ import "./env.js";
 import pg from "pg";
 
 if (!process.env.DATABASE_URL) {
-  console.error("DATABASE_URL is missing. Run `neon env pull` in this folder to create .env.local.");
+  console.error(process.env.VERCEL
+    ? "DATABASE_URL is missing. Add it in Vercel: Project > Settings > Environment Variables, then redeploy."
+    : "DATABASE_URL is missing. Run `neon env pull` in this folder to create .env.local.");
   process.exit(1);
 }
 
@@ -17,7 +19,7 @@ export const strictSsl = (url) => url.replace("sslmode=require", "sslmode=verify
 
 export const pool = new pg.Pool({
   connectionString: strictSsl(process.env.DATABASE_URL),
-  max: 10
+  max: process.env.VERCEL ? 3 : 10 // Vercel runs many small copies of the app
 });
 
 // Run several queries as one all-or-nothing transaction.
