@@ -9,7 +9,8 @@ import compression from "compression";
 import { api, getCatalog } from "./server/routes.js";
 import { adminApi } from "./server/admin.js";
 
-const root = path.dirname(fileURLToPath(import.meta.url));
+// All website files (pages, CSS, JS, IMAGES) live in public/.
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "public");
 const PORT = Number(process.env.PORT) || 8080;
 
 const app = express();
@@ -44,7 +45,7 @@ app.use((req, res, next) => {
 app.use((_req, res) => res.status(404).send("Page not found."));
 
 // On Vercel, Vercel runs the app itself (see `export default app` below) and
-// serves the pages, CSS, JS and images from public/ (made by `npm run vercel-build`).
+// serves the pages, CSS, JS and images in public/ straight from its CDN.
 // On this computer we start our own server.
 if (!process.env.VERCEL) app.listen(PORT, "127.0.0.1", (err) => {
   if (err?.code === "EADDRINUSE") {

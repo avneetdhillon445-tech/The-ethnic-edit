@@ -6,8 +6,7 @@
     "db:setup": "node server/migrate.js",
     "admin:create": "node server/create-admin.js",
     "start": "node server.js",
-    "dev": "node --watch server.js",
-    "vercel-build": "node scripts/build-public.mjs"
+    "dev": "node --watch server.js"
   },
   "dependencies": {
     "@neon/config": "^1.14.18",

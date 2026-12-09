@@ -24,7 +24,7 @@ const esc = (s) =>
 // The logo travels inside each email (as an attachment the email points to),
 // so it shows even though the site is on localhost.
 const LOGO_CID = "logo@theethnicedit";
-const LOGO_FILE = fileURLToPath(new URL("../IMAGES/email/logo.jpg", import.meta.url));
+const LOGO_FILE = fileURLToPath(new URL("../public/IMAGES/email/logo.jpg", import.meta.url));
 
 // Brand colours (from CSS/style.css and the logo).
 const C = {

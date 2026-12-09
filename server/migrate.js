@@ -1,5 +1,5 @@
 // Creates the tables (server/schema.sql) and loads the product catalog
-// from JS/products.js into the database.
+// from public/JS/products.js into the database.
 // Run with:  npm run db:setup     (safe to run again)
 
 import { readFileSync, existsSync } from "node:fs";
@@ -18,10 +18,10 @@ if (!connectionString) {
   process.exit(1);
 }
 
-// Read the catalog that is written in JS/products.js.
+// Read the catalog that is written in public/JS/products.js.
 function loadSeedCatalog() {
   const sandbox = { window: {} };
-  vm.runInNewContext(readFileSync(here("../JS/products.js"), "utf8"), sandbox);
+  vm.runInNewContext(readFileSync(here("../public/JS/products.js"), "utf8"), sandbox);
   const { CATEGORIES, PRODUCTS } = sandbox.window.EthnicEditData;
   return { categories: CATEGORIES, products: PRODUCTS };
 }
