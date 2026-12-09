@@ -1,0 +1,228 @@
+/* ==========================================================================
+   THE ETHNIC EDIT - Shop & Filter Layout Styles
+   ========================================================================== */
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+/* ---------- Sidebar Filters ---------- */
+.shop-sidebar {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  position: sticky;
+  top: calc(var(--header-height) + 1.25rem);
+  box-shadow: var(--shadow-xs);
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.filter-header h2 {
+  font-size: 1.35rem;
+  color: var(--burgundy);
+}
+
+.filter-reset-btn {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--terracotta);
+}
+
+.filter-reset-btn:hover {
+  text-decoration: underline;
+}
+
+.filter-group {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(142, 93, 102, 0.09);
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.filter-group-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--espresso);
+  margin-bottom: 0.85rem;
+}
+
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.filter-option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.9rem;
+  color: var(--espresso);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.filter-option-btn:hover {
+  background-color: var(--champagne-soft);
+  color: var(--burgundy);
+}
+
+.filter-option-btn.active {
+  background-color: var(--burgundy);
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.price-range-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.price-range-slider {
+  width: 100%;
+  accent-color: var(--burgundy);
+  cursor: pointer;
+}
+
+.price-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ---------- Shop Toolbar & Results ---------- */
+.shop-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.shop-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+  max-width: 380px;
+}
+
+.shop-search-box input {
+  width: 100%;
+  padding: 0.68rem 2.4rem 0.68rem 0.95rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xs);
+  background-color: var(--ivory);
+}
+
+.shop-search-box input:focus {
+  outline: none;
+  border-color: var(--burgundy);
+}
+
+.shop-search-clear {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.shop-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.results-count {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.shop-sort-select {
+  padding: 0.62rem 0.95rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xs);
+  background-color: var(--ivory);
+  color: var(--espresso);
+  font-size: 0.88rem;
+}
+
+.shop-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.mobile-filter-toggle {
+  display: none;
+}
+
+/* ---------- Responsive Shop ---------- */
+@media (max-width: 1040px) {
+  .shop-layout {
+    grid-template-columns: 240px 1fr;
+    gap: 1.5rem;
+  }
+
+  .shop-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-filter-toggle {
+    display: inline-flex;
+  }
+
+  .shop-sidebar {
+    position: static;
+    display: none;
+  }
+
+  .shop-sidebar.open {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+}
+
+@media (max-width: 520px) {
+  .shop-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

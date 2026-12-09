@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="THE ETHNIC EDIT — Timeless Indian Elegance. Punjabi boutique offering hand-embroidered Salwar Suits, Anarkali Suits and Festive Suits with Dupattas.">
+  <title>The Ethnic Edit | Timeless Indian Elegance</title>
+  <link rel="icon" type="image/png" href="IMAGES/brand-circle.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/collections.css">
+  <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="announcement-bar" aria-live="polite">
+    <span class="announcement-quote" data-quote>&ldquo;Elegance is not about being noticed, it&rsquo;s about being remembered.&rdquo;</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="The Ethnic Edit Home">
+        <img src="IMAGES/brand-circle.png" alt="The Ethnic Edit Boutique Logo" width="48" height="48">
+        <span class="brand-text">
+          <span class="brand-name">THE ETHNIC EDIT</span>
+          <span class="brand-tagline">Timeless Indian Elegance</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html?new=1" class="nav-link">New Arrivals</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-search-toggle aria-label="Search boutique" aria-expanded="false" aria-controls="header-search-drawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+
+        <a href="login.html" class="nav-account-pill" data-account-pill>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="account-label">Sign In</span>
+        </a>
+
+        <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="action-badge empty" data-wishlist-count>0</span>
+        </a>
+
+        <a href="cart.html" class="icon-btn" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="action-badge empty" data-cart-count>0</span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" data-mobile-open aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="header-search-drawer" class="header-search-drawer">
+      <div class="container">
+        <form id="header-search-form" class="header-search-form" role="search">
+          <input type="search" placeholder="Search salwar suits, Anarkalis, dupattas..." aria-label="Search products">
+          <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop"></div>
+  <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <strong class="brand-name" style="font-size:1.15rem;">THE ETHNIC EDIT</strong>
+      <button type="button" data-mobile-close aria-label="Close menu" style="font-size:1.5rem;color:var(--burgundy);">&times;</button>
+    </div>
+    <nav class="mobile-drawer-links">
+      <a href="index.html">Home <span>&rarr;</span></a>
+      <a href="shop.html?new=1">New Arrivals <span>&rarr;</span></a>
+      <a href="collections.html">Collections <span>&rarr;</span></a>
+      <a href="shop.html">Shop All <span>&rarr;</span></a>
+      <a href="wishlist.html">Wishlist <span>&rarr;</span></a>
+      <a href="cart.html">Shopping Bag <span>&rarr;</span></a>
+      <a href="my-orders.html">My Orders <span>&rarr;</span></a>
+      <a href="login.html">Customer Login <span>&rarr;</span></a>
+      <a href="about.html">About Us <span>&rarr;</span></a>
+      <a href="contact.html">Contact Us <span>&rarr;</span></a>
+      <a href="faq.html">FAQ &amp; Policies <span>&rarr;</span></a>
+    </nav>
+  </aside>
+
+  <main id="main-content">
+    <!-- Hero Banner -->
+    <section class="hero-luxe" aria-labelledby="hero-title">
+      <div class="container hero-luxe-grid">
+        <div class="hero-luxe-copy">
+          <span class="hero-luxe-kicker">Punjabi Couture &middot; 2026 Collection</span>
+          <h1 class="hero-luxe-title" id="hero-title">
+            Elegance in <em>Every Thread</em>
+            <span class="hero-luxe-title-sub">&ndash; Where Tradition Meets Modern Fashion.</span>
+          </h1>
+          <div class="hero-luxe-rule" aria-hidden="true"><span></span></div>
+          <p class="hero-luxe-text">
+            Celebrate Your Roots, Embrace Your Style.<br>
+            Bringing the Beauty of Punjab to Your Wardrobe.
+          </p>
+          <div class="hero-luxe-actions">
+            <a href="shop.html" class="btn btn-primary btn-lg">Shop Now</a>
+            <a href="collections.html" class="btn btn-outline btn-lg">Explore Collection</a>
+          </div>
+          <ul class="hero-luxe-promises">
+            <li>Hand-Finished Embroidery</li>
+            <li>Free Delivery above &#8377;4,999</li>
+            <li>Secure Checkout</li>
+          </ul>
+        </div>
+
+        <div class="hero-luxe-gallery" aria-label="The Punjabi suit collection">
+          <figure class="hero-arch hero-arch--side hero-arch--left">
+            <img src="IMAGES/collection/red-anarkali.jpg" alt="Red Anarkali suit with a gold embroidered hem and sheer dupatta">
+          </figure>
+          <figure class="hero-arch hero-arch--main">
+            <img src="IMAGES/collection/ruby-red-zardozi.jpg" alt="Ruby red Punjabi kurta and salwar with hand zardozi embroidery">
+          </figure>
+          <figure class="hero-arch hero-arch--side hero-arch--right">
+            <img src="IMAGES/collection/rani-pink-emerald.jpg" alt="Rani pink and emerald Punjabi salwar suit with a flowing dupatta">
+          </figure>
+          <a href="shop.html?category=anarkali-suits" class="hero-arch-label hero-arch-label--left">Anarkali Suit</a>
+          <a href="shop.html?category=salwar-suits" class="hero-arch-label hero-arch-label--main">Salwar Suit</a>
+          <a href="shop.html?category=festive-suits" class="hero-arch-label hero-arch-label--right">Suits with Dupatta</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Introduction -->
+    <section class="section ethnic-pattern-bg" id="brand-story">
+      <div class="container brand-intro-grid">
+        <div class="brand-intro-visual reveal">
+          <div class="brand-intro-frame">
+            <img src="IMAGES/collection/blue-green-suit.jpg" alt="Teal green Punjabi suit with a blue dupatta, gold embroidered hem, tassels and juttis" style="object-position:center 55%">
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <span class="eyebrow">Welcome to The Ethnic Edit</span>
+          <h2 class="section-title">Where Heritage Craft Meets Contemporary Grace</h2>
+          <p style="margin-bottom:1rem;color:var(--text-muted);">
+            Born from a reverence for India's master weavers and embroiderers, The Ethnic Edit brings traditional handloom textiles and modern bespoke silhouettes together in one curated luxury boutique.
+          </p>
+          <p style="color:var(--text-muted);">
+            Every Punjabi suit is made in small batches, with hand-done zardozi, gota and dabka work, comfortable fabrics and a fit made to last.
+          </p>
+
+          <div class="brand-pillars">
+            <div class="pillar-item">
+              <strong>Pure Silks</strong>
+              <span>Varanasi &amp; Chanderi</span>
+            </div>
+            <div class="pillar-item">
+              <strong>Small Batch</strong>
+              <span>Artisan Certified</span>
+            </div>
+            <div class="pillar-item">
+              <strong>Pan-India</strong>
+              <span>Insured Delivery</span>
+            </div>
+          </div>
+
+          <a href="about.html" class="btn btn-outline">Read Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="section" id="shop-by-category">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Curated Wardrobe</span>
+          <h2 class="section-title">Shop by Category</h2>
+          <div class="ethnic-divider"><span class="ethnic-divider-motif"></span></div>
+          <p class="section-subtitle">Explore six signature categories crafted for weddings, pujas, festive soir&eacute;es, and elevated everyday poise.</p>
+        </div>
+
+        <div id="home-category-grid" class="category-grid"></div>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="section ethnic-pattern-bg" id="new-arrivals">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Just Unwrapped</span>
+          <h2 class="section-title">New Arrivals</h2>
+          <div class="ethnic-divider"><span class="ethnic-divider-motif"></span></div>
+          <p class="section-subtitle">Fresh from our atelier: jewel-toned silks, statement dupattas and hand-embroidered suits.</p>
+        </div>
+
+        <div id="home-new-arrivals" class="product-grid"></div>
+
+        <div class="text-center" style="margin-top:2.75rem;">
+          <a href="shop.html" class="btn btn-outline">View All New Arrivals</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Collections Editorial -->
+    <section class="section" id="featured-collections">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Signature Edits</span>
+          <h2 class="section-title">Featured Collections</h2>
+          <div class="ethnic-divider"><span class="ethnic-divider-motif"></span></div>
+        </div>
+
+        <div class="collections-editorial-grid">
+          <article class="editorial-card reveal">
+            <div class="editorial-card-media">
+              <img src="IMAGES/collection/champagne-anarkali.jpg" alt="Champagne gold embroidered Anarkali suit" loading="lazy">
+            </div>
+            <div class="editorial-card-body">
+              <span class="eyebrow">Anarkali Suits</span>
+              <h3>The Anarkali Edit</h3>
+              <p>Floor-sweeping Anarkalis with hand-done zardozi and gota work, paired with flowing dupattas for every celebration.</p>
+              <a href="shop.html?category=anarkali-suits" class="btn btn-primary btn-sm" style="align-self:flex-start;">Shop Anarkalis</a>
+            </div>
+          </article>
+
+          <article class="editorial-card reveal reveal-delay-1">
+            <div class="editorial-card-media">
+              <img src="IMAGES/collection/rani-pink-emerald.jpg" alt="Rani pink and emerald Punjabi salwar suit with gota work" loading="lazy">
+            </div>
+            <div class="editorial-card-body">
+              <span class="eyebrow">Festive Punjabi Suits</span>
+              <h3>The Gota &amp; Salwar Edit</h3>
+              <p>Jewel-toned salwar suits with gota-trimmed dupattas, made for mehndi, sangeet and Gurpurab.</p>
+              <a href="shop.html?category=salwar-suits" class="btn btn-primary btn-sm" style="align-self:flex-start;">Shop Salwar Suits</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="section ethnic-pattern-bg" id="best-sellers">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Client Favourites</span>
+          <h2 class="section-title">Best Sellers</h2>
+          <div class="ethnic-divider"><span class="ethnic-divider-motif"></span></div>
+          <p class="section-subtitle">Our most sought-after silhouettes loved by brides, wedding guests, and connoisseurs of Indian craft.</p>
+        </div>
+
+        <div id="home-best-sellers" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Patrons &amp; Stories</span>
+          <h2 class="section-title">Words from Our Patrons</h2>
+          <div class="ethnic-divider"><span class="ethnic-divider-motif"></span></div>
+        </div>
+
+        <div id="home-testimonials" class="testimonial-grid"></div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="newsletter-box reveal">
+          <span class="eyebrow" style="color:var(--champagne);">Private Boutique Invitations</span>
+          <h2>Join The Ethnic Edit Insider List</h2>
+          <p>Receive early access to festive capsules, bridal trunk shows, and styling notes from our atelier.</p>
+          <form id="newsletter-form" class="newsletter-form">
+            <input type="email" placeholder="Enter your email address" aria-label="Email address for newsletter" required>
+            <button type="submit" class="btn btn-secondary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo-full" src="IMAGES/logo-full.png" alt="The Ethnic Edit Boutique" width="170" height="170" loading="lazy">
+          <p class="footer-desc">
+            A luxury Indian ethnic boutique celebrating handwoven silks, heirloom zardozi, and graceful contemporary silhouettes.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Boutique</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="shop.html">Shop All Pieces</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Client Care</h3>
+          <ul class="footer-links">
+            <li><a href="my-orders.html">My Orders</a></li>
+            <li><a href="login.html">Customer Login</a></li>
+            <li><a href="signup.html">Create Account</a></li>
+            <li><a href="about.html">About Our Atelier</a></li>
+            <li><a href="faq.html">FAQ &amp; Policies</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Atelier Concierge</h3>
+          <ul class="footer-contact-list">
+            <li>Phone: <a href="tel:+919996457636">+91 99964 57636</a></li>
+            <li>Email: <a href="mailto:avneetdhillon445@gmail.com">avneetdhillon445@gmail.com</a></li>
+            <li>Instagram: <a href="https://instagram.com/the.ethnic.ediit" target="_blank" rel="noopener noreferrer">@the.ethnic.ediit</a></li>
+            <li><a href="contact.html" class="btn btn-outline-light btn-sm" style="margin-top:0.5rem;">Book Styling Consult</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 The Ethnic Edit &mdash; Timeless Indian Elegance. All rights reserved.</p>
+        <p>Payments are simulated &mdash; no real charge is made.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/api/catalog.js"></script>
+  <script src="JS/products.js"></script>
+  <script src="JS/main.js"></script>
+  <script src="JS/wishlist.js"></script>
+  <script src="JS/cart.js"></script>
+</body>
+</html>

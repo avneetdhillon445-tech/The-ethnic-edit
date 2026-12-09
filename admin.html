@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel | The Ethnic Edit</title>
+  <link rel="icon" type="image/png" href="IMAGES/brand-circle.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/style.css">
+  <style>
+    .admin-top { background: var(--burgundy); color: var(--text-on-dark); }
+    .admin-top .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.9rem; }
+    .admin-top .brand { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.04em; }
+    .admin-top .brand img { width: 38px; height: 38px; border-radius: 50%; background: var(--ivory); }
+    .admin-top .who { display: flex; align-items: center; gap: 0.9rem; font-size: 0.9rem; }
+    .admin-top .btn-outline-light { padding: 0.4rem 0.9rem; }
+
+    .admin-login { max-width: 420px; margin: 4rem auto; }
+    .admin-login h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-block: 1.75rem; }
+    .stat { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 12px; padding: 1rem 1.1rem; }
+    .stat .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .stat .value { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--burgundy); line-height: 1.2; }
+    .stat.warn .value { color: var(--warning); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; border-bottom: 1px solid var(--border-light); margin-bottom: 1.25rem; }
+    .tab { padding: 0.65rem 1rem; border: 0; background: none; font: inherit; font-weight: 600; color: var(--text-muted); border-bottom: 2px solid transparent; cursor: pointer; }
+    .tab[aria-selected="true"] { color: var(--burgundy); border-bottom-color: var(--burgundy); }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .toolbar select { width: auto; }
+
+    .table-wrap { overflow-x: auto; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 12px; }
+    table.admin { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.admin th, table.admin td { padding: 0.7rem 0.85rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-light); }
+    table.admin th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); background: var(--ivory-warm); position: sticky; top: 0; }
+    table.admin tr:last-child td { border-bottom: 0; }
+    table.admin td.num, table.admin th.num { text-align: right; white-space: nowrap; }
+    table.admin input[type="number"] { width: 6.5rem; padding: 0.35rem 0.5rem; text-align: right; }
+    table.admin select { padding: 0.35rem 0.5rem; }
+    .thumb { width: 44px; height: 56px; object-fit: cover; border-radius: 6px; }
+    .muted { color: var(--text-muted); font-size: 0.82rem; }
+    .items-list { margin: 0; padding-left: 1rem; font-size: 0.84rem; }
+    .pill { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--champagne-soft); }
+    .pill.low { background: var(--warning-bg); color: var(--warning); }
+    .pill.out { background: var(--danger-bg); color: var(--danger); }
+    .empty-row { text-align: center; padding: 2rem; color: var(--text-muted); }
+    .msg-text { white-space: pre-wrap; max-width: 520px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="admin-top">
+    <div class="container">
+      <div class="brand"><img src="IMAGES/brand-circle.png" alt="">THE ETHNIC EDIT &middot; Admin</div>
+      <div class="who" id="admin-who" hidden>
+        <span>Signed in as <strong id="admin-name"></strong></span>
+        <a href="index.html" class="btn btn-sm btn-outline-light" target="_blank" rel="noopener">View Shop</a>
+        <button type="button" class="btn btn-sm btn-outline-light" id="admin-logout">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <!-- Sign in -->
+    <section id="login-view" class="admin-login surface-card" hidden>
+      <span class="eyebrow">Staff Only</span>
+      <h1>Admin Sign In</h1>
+      <p class="text-muted" style="margin-bottom:1.5rem;">Manage orders, prices, stock and customer messages.</p>
+      <form id="admin-login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="admin-username">Username</label>
+          <input class="form-control" id="admin-username" type="text" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Password</label>
+          <input class="form-control" id="admin-password" type="password" autocomplete="current-password" required>
+          <div class="form-error" id="admin-login-error" role="alert"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard-view" hidden>
+      <div class="stat-grid" id="stats"></div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="orders" aria-selected="true">Orders</button>
+        <button class="tab" role="tab" data-tab="products" aria-selected="false">Products &amp; Stock</button>
+        <button class="tab" role="tab" data-tab="customers" aria-selected="false">Customers</button>
+        <button class="tab" role="tab" data-tab="messages" aria-selected="false">Messages</button>
+        <button class="tab" role="tab" data-tab="subscribers" aria-selected="false">Newsletter</button>
+      </div>
+
+      <div id="panel" style="margin-bottom:3rem;"></div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="JS/admin.js"></script>
+</body>
+</html>

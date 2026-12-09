@@ -1,0 +1,6 @@
+.neon
+node_modules/
+.env.local
+.env
+_image-originals/
+.DS_Store

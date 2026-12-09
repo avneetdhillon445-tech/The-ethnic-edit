@@ -1,0 +1,412 @@
+/* ==========================================================================
+   THE ETHNIC EDIT - Cart, Wishlist, Checkout, Auth & Account Pages Styles
+   ========================================================================== */
+
+.cart-layout,
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.surface-card h2,
+.surface-card h3 {
+  color: var(--burgundy);
+  margin-bottom: 1.15rem;
+}
+
+/* ---------- Cart Items ---------- */
+.cart-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 108px 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.2rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--transition-fast);
+}
+
+.cart-item:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-item-img {
+  width: 108px;
+  height: 136px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--champagne-soft);
+}
+
+.cart-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--espresso);
+  margin-bottom: 0.3rem;
+}
+
+.cart-item-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(142, 93, 102, 0.25);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background-color: var(--ivory);
+}
+
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--burgundy);
+  transition: background-color var(--transition-fast);
+}
+
+.qty-btn:hover {
+  background-color: var(--champagne-soft);
+}
+
+.qty-value {
+  min-width: 36px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.cart-item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+}
+
+.cart-item-subtotal {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+.remove-link-btn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--danger);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.remove-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Order Summary Card ---------- */
+.summary-card {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(142, 93, 102, 0.08);
+}
+
+.summary-row.total {
+  border-bottom: none;
+  border-top: 2px solid var(--champagne);
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+.free-shipping-bar {
+  background: var(--champagne-soft);
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.84rem;
+  margin-bottom: 1rem;
+  color: var(--espresso);
+}
+
+/* ---------- Payment Options (Checkout) ---------- */
+.payment-methods {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.payment-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--ivory);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.payment-option:has(input:checked) {
+  border-color: var(--burgundy);
+  background: var(--champagne-soft);
+}
+
+.payment-option strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.payment-option span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Auth Card (Login / Signup) ---------- */
+.auth-wrapper {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.auth-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card h2 {
+  font-size: 2rem;
+  color: var(--burgundy);
+  margin-bottom: 0.35rem;
+  text-align: center;
+}
+
+.auth-card .auth-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  font-size: 0.94rem;
+}
+
+.auth-footer-link {
+  text-align: center;
+  margin-top: 1.35rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.auth-footer-link a {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.auth-footer-link a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Orders History ---------- */
+.orders-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.order-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.order-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.order-status-pill {
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+
+.order-items-mini {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+}
+
+/* ---------- FAQ Accordions & About/Contact ---------- */
+.faq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2.25rem;
+}
+
+.faq-tab-btn {
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--espresso);
+  transition: all var(--transition-fast);
+}
+
+.faq-tab-btn.active,
+.faq-tab-btn:hover {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--ivory);
+}
+
+.accordion-list {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 860px;
+  margin: 0 auto 3.5rem;
+}
+
+.accordion-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.accordion-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s var(--ease-luxury), padding 0.35s var(--ease-luxury);
+  padding: 0 1.35rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.accordion-item.open .accordion-panel {
+  max-height: 360px;
+  padding: 0 1.35rem 1.25rem;
+}
+
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2.5rem;
+}
+
+/* ---------- Responsive Cart & Checkout ---------- */
+@media (max-width: 920px) {
+  .cart-layout,
+  .checkout-layout,
+  .contact-grid,
+  .policy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 580px) {
+  .cart-item {
+    grid-template-columns: 84px 1fr;
+  }
+
+  .cart-item-img {
+    width: 84px;
+    height: 112px;
+  }
+
+  .cart-item-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(142, 93, 102, 0.08);
+  }
+
+  .auth-card {
+    padding: 1.65rem;
+  }
+}
